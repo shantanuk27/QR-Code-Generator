@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pro QR Code Generator</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="glass-card">
+        <header>
+            <h1>Pro QR Generator</h1>
+            <p>Instantly convert text or URLs into QR codes</p>
+        </header>
+
+        <section class="input-group">
+            <label for="qr-text">Content</label>
+            <input type="text" id="qr-text" class="input-control" placeholder="Enter URL or text here..."
+                autocomplete="off">
+        </section>
+
+        <section class="options-grid">
+            <div class="option-item">
+                <label for="color-dark">Foreground</label>
+                <input type="color" id="color-dark" value="#000000">
+            </div>
+            <div class="option-item">
+                <label for="color-light">Background</label>
+                <input type="color" id="color-light" value="#ffffff">
+            </div>
+            <div class="option-item">
+                <label for="qr-size">Size</label>
+                <select id="qr-size" class="input-control">
+                    <option value="128">128x128</option>
+                    <option value="256" selected>256x256</option>
+                    <option value="512">512x512</option>
+                    <option value="1024">1024x1024</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="qr-display-container" id="qr-container">
+            <div class="placeholder-text" id="placeholder">Your QR Code will appear here</div>
+            <div class="spinner"></div>
+            <div id="qrcode"></div>
+        </section>
+
+        <section class="actions-group">
+            <button id="btn-download" class="btn btn-primary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Download PNG
+            </button>
+            <button id="btn-clear" class="btn btn-secondary">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+                Clear
+            </button>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
